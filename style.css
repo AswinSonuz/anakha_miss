@@ -1,0 +1,1061 @@
+/* =========================================
+   01. DESIGN SYSTEM
+========================================= */
+
+:root {
+    --gold: #b99a62;
+    --gold-light: #d6bd8c;
+
+    --wine: #260b08;
+    --dark: #080606;
+
+    --glass-bg: rgba(255, 255, 255, 0.10);
+    --glass-border: rgba(255, 255, 255, 0.22);
+
+    --radius-md: 22px;
+    --invitation-content-offset-y: -14vh;
+}
+
+
+/* =========================================
+   02. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    background: var(--dark);
+
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-height: 100%;
+
+    background: var(--dark);
+    color: var(--gold-light);
+
+    font-family: Georgia, serif;
+
+    overflow-x: hidden;
+}
+
+main {
+    width: 100%;
+}
+
+
+/* =========================================
+   03. INITIAL PAGE LOCK
+========================================= */
+
+body.invitation-locked {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    overflow: hidden;
+}
+
+/* Permanently remove landing page after opening */
+
+body.invitation-opened .landing-page {
+    display: none;
+}
+
+
+/* =========================================
+   04. FULL SCREEN SECTIONS
+========================================= */
+
+.landing-page,
+.home-page,
+.next-page {
+
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    overflow: hidden;
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.next-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(2.5rem, 6vh, 5rem) 1rem;
+    background-color: #160604;
+}
+
+.next-page-background {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 0;
+    display: block;
+    width: min(100%, 941px);
+    height: auto;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.next-page::before {
+    content: "";
+    position: absolute;
+    top: min(145.5vw, 1369px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    background-color: #541f0d;
+    background-image: url("Assets/BG_02.png");
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: 100% 500%;
+    pointer-events: none;
+}
+
+.full-invitation {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 780px);
+    color: #f1dfbf;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.42;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(24, 7, 3, 0.58);
+}
+
+.full-invitation-mark {
+    display: block;
+    width: clamp(42px, 8vw, 62px);
+    height: auto;
+    margin-bottom: 0.45rem;
+}
+
+.invitation-mantra,
+.family-invitation,
+.ceremony-details,
+.reception-details,
+.sharing-happiness,
+.contact-phone {
+    font-size: clamp(0.68rem, 2.1vw, 1rem);
+    letter-spacing: 0.045em;
+}
+
+.invitation-mantra {
+    margin-bottom: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.family-invitation {
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.invitation-intro {
+    margin: 1.1rem 0 0.45rem;
+    font-size: clamp(0.9rem, 2.6vw, 1.22rem);
+    font-style: italic;
+    line-height: 1.55;
+}
+
+.full-invitation-name {
+    margin: 0;
+    color: #e0c386;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    font-size: clamp(3.25rem, 11vw, 6rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.94;
+}
+
+.full-invitation-name:not(.full-invitation-name-second) {
+    margin-top: 1.1rem;
+}
+
+.full-invitation-with {
+    margin: 0.25rem 0;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+    font-style: italic;
+}
+
+.full-invitation-name-second {
+    margin-bottom: 1.5rem;
+}
+
+.groom-family {
+    margin-top: 0.1rem;
+}
+
+.details-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: min(72%, 430px);
+    margin: 1.05rem auto;
+    color: #e0c386;
+}
+
+.details-divider span {
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+}
+
+.details-divider i {
+    font-size: 0.9rem;
+    font-style: normal;
+    letter-spacing: -0.15em;
+}
+
+.event-date {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 0.1rem 0.8rem;
+    width: min(100%, 530px);
+    color: #f5e8d0;
+}
+
+.event-day,
+.event-month {
+    padding: 0.25rem 0.1rem;
+    border-top: 1px solid rgba(241, 223, 191, 0.8);
+    border-bottom: 1px solid rgba(241, 223, 191, 0.8);
+    font-size: clamp(0.9rem, 3vw, 1.5rem);
+    letter-spacing: 0.08em;
+}
+
+.event-day { grid-column: 1; grid-row: 1 / span 2; }
+.event-month { grid-column: 3; grid-row: 1 / span 2; }
+
+.event-date strong {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: clamp(3.7rem, 12vw, 5.6rem);
+    font-weight: 400;
+    line-height: 0.9;
+}
+
+.event-date small {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    line-height: 1;
+}
+
+.ceremony-details {
+    width: min(100%, 630px);
+    margin-top: 1.25rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid rgba(241, 223, 191, 0.74);
+    border-bottom: 1px solid rgba(241, 223, 191, 0.74);
+    font-weight: 600;
+}
+
+.ceremony-type {
+    font-weight: 700;
+}
+
+.reception-details {
+    margin-top: 1.05rem;
+    font-weight: 600;
+}
+
+.reception-details p + p {
+    margin-top: 0.32rem;
+}
+
+.muhurtham {
+    margin-top: 0.65rem !important;
+}
+
+.details-divider-last {
+    margin-top: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.sharing-happiness {
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.happiness-name {
+    margin-top: 0.12rem;
+    font-size: 1rem;
+}
+
+.contact-phone {
+    margin-top: 0.55rem;
+    font-weight: 600;
+}
+
+.contact-phone a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-phone a:hover,
+.contact-phone a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.location-section {
+    width: min(100%, 660px);
+    margin-top: 0.2rem;
+}
+
+.location-divider {
+    margin-top: 1.25rem;
+    margin-bottom: 0.8rem;
+}
+
+.location-section h3 {
+    color: #e0c386;
+    font-size: clamp(0.8rem, 2.4vw, 1.05rem);
+    letter-spacing: 0.2em;
+}
+
+.venue-address {
+    margin-top: 0.45rem;
+    font-size: clamp(0.74rem, 2.1vw, 0.98rem);
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    line-height: 1.55;
+}
+
+.map-guide {
+    max-width: 540px;
+    margin: 0.6rem auto 0.9rem;
+    font-size: clamp(0.78rem, 2vw, 0.92rem);
+    line-height: 1.55;
+}
+
+.map-frame {
+    width: 100%;
+    height: clamp(220px, 42vw, 360px);
+    overflow: hidden;
+    border: 1px solid rgba(224, 195, 134, 0.78);
+    border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(16, 5, 2, 0.38);
+}
+
+.map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.maps-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 0.9rem;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid rgba(242, 216, 164, 0.78);
+    border-radius: 14px;
+    color: #fff0c9;
+    background: rgba(38, 10, 5, 0.58);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.maps-link:hover {
+    transform: translateY(-2px);
+    border-color: #fff0c9;
+    background: rgba(68, 25, 13, 0.82);
+}
+
+.maps-link:focus-visible {
+    outline: 2px solid #fff0c9;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   05. LANDING PAGE
+========================================= */
+
+.landing-page {
+
+    isolation: isolate;
+
+    background-color: var(--wine);
+
+    background-image: url("Assets/SB_01.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: clamp(1.5rem, 4vh, 3.25rem) 1.5rem 4rem;
+
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 0.8s ease,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.landing-page::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(8, 2, 2, 0.25);
+
+    z-index: -1;
+
+}
+
+
+/* =========================================
+   06. LANDING HEADING
+========================================= */
+
+.landing-page h1 {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    padding-top: clamp(2.55rem, 4vh, 2.5rem);
+
+    color: var(--gold-light);
+
+    font-size: clamp(1.3rem, 5vw, 2.5rem);
+
+    font-weight: normal;
+
+    letter-spacing: 0.16em;
+
+    text-align: center;
+
+    text-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.85);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.landing-ganesha {
+    display: block;
+    width: clamp(16px, 20vw, 142px);
+    padding-top: 5rem;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.28));
+}
+
+
+.landing-page h1 span:first-child {
+
+    font-size: 0.89em;
+
+    letter-spacing: 0.35em;
+}
+
+
+.landing-page h1 span:last-child {
+
+    font-size: 1.45em;
+
+    letter-spacing: 0.18em;
+}
+
+
+/* =========================================
+   07. SCROLL BUTTON
+========================================= */
+
+.scroll-container {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-scroll-cue {
+    position: absolute;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    transform: translateX(-50%);
+    color: #f4dba9;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 12px rgba(28, 8, 3, 0.8);
+}
+
+.home-scroll-cue::before {
+    content: "";
+    width: 38px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0.85;
+    box-shadow: 0 0 8px rgba(244, 219, 169, 0.55);
+}
+
+.home-scroll-arrow {
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1;
+    animation: landing-scroll-nudge 1.3s ease-in-out infinite;
+}
+
+@keyframes landing-scroll-nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+
+#open-invitation {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-height: 48px;
+
+    padding: 13px 27px;
+
+    color: #fff0c9;
+
+    font-family: Georgia, serif;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    letter-spacing: 0.18em;
+
+    background: linear-gradient(135deg,
+        rgba(255, 245, 220, 0.24),
+        rgba(77, 32, 18, 0.78) 34%,
+        rgba(27, 8, 5, 0.92));
+
+    border: 1px solid rgba(255, 235, 190, 0.82);
+
+    border-radius: 18px;
+    corner-shape: squircle;
+
+    backdrop-filter: blur(28px) saturate(175%);
+    -webkit-backdrop-filter: blur(28px) saturate(175%);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 245, 0.5),
+        inset 0 -1px 0 rgba(20, 6, 3, 0.5),
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(214, 189, 140, 0.2);
+
+    text-shadow: 0 1px 5px rgba(20, 6, 3, 0.85);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+#open-invitation::before {
+    content: "";
+    position: absolute;
+    inset: 1px 1px 52%;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 245, 0.27), transparent);
+    pointer-events: none;
+}
+
+#open-invitation span {
+    position: relative;
+    z-index: 1;
+}
+
+#open-invitation:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 244, 214, 0.98);
+    background: linear-gradient(135deg,
+        rgba(255, 245, 220, 0.32),
+        rgba(91, 39, 22, 0.86) 34%,
+        rgba(34, 10, 6, 0.96));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 245, 0.62),
+        0 15px 34px rgba(0, 0, 0, 0.46),
+        0 0 26px rgba(236, 205, 145, 0.38);
+}
+
+
+#open-invitation:active {
+
+    transform: scale(0.95);
+}
+
+
+#open-invitation:focus-visible {
+
+    outline: 2px solid var(--gold-light);
+
+    outline-offset: 5px;
+}
+
+
+#open-invitation:disabled {
+
+    cursor: default;
+
+    opacity: 0.7;
+}
+
+
+/* =========================================
+   08. OPENING ANIMATION
+========================================= */
+
+.landing-page.opening {
+
+    opacity: 0;
+
+    transform: scale(0.96);
+}
+
+
+.landing-page.opening h1 {
+
+    opacity: 0;
+
+    transform: translateY(-25px);
+}
+
+
+.landing-page.opening .scroll-container {
+
+    opacity: 0;
+
+    transform: translateY(25px);
+}
+
+
+/* =========================================
+   09. HOME PAGE
+========================================= */
+
+.home-page {
+
+    background: #160604;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 0;
+
+}
+
+
+
+/* =========================================
+   10. INVITATION ARTWORK
+========================================= */
+
+.invitation-artwork {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.invitation-copy {
+    position: absolute;
+    top: calc(50% + var(--invitation-content-offset-y));
+    left: 50%;
+    z-index: 1;
+    width: min(78%, 690px);
+    transform: translate(-50%, -50%);
+    color: var(--gold-light);
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(55, 16, 3, 0.45);
+}
+
+.invitation-name {
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    font-size: clamp(3.1rem, 11.8vw, 7.1rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0.015em;
+}
+
+.invitation-names {
+    position: relative;
+}
+
+.invitation-name-first {
+    margin-bottom: 0.1em;
+}
+
+.invitation-with,
+.invitation-date-rule,
+.invitation-date-small-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+}
+
+.invitation-with {
+    width: 59%;
+    margin: 0 auto 0.08em;
+}
+
+.invitation-with span,
+.invitation-date-rule span,
+.invitation-date-small-rule span {
+    height: 1px;
+    flex: 1;
+    background: currentColor;
+    box-shadow: 0 0 2px rgba(255, 230, 180, 0.5);
+}
+
+.invitation-with i {
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    font-size: clamp(1.05rem, 3.2vw, 1.8rem);
+    font-style: italic;
+    letter-spacing: 0.28em;
+    padding-left: 0.28em;
+}
+
+.invitation-name-second {
+    margin-top: 0.1em;
+}
+
+.invitation-divider {
+    display: block;
+    width: min(74%, 460px);
+    height: auto;
+    margin: 0.46em auto 0.2em;
+    overflow: visible;
+    color: currentColor;
+}
+
+.invitation-divider path,
+.invitation-divider circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.invitation-date-rule {
+    width: 74%;
+    margin: 0.43em auto 0.18em;
+    gap: 0.22em;
+}
+
+.invitation-date-rule i {
+    font-size: clamp(1.35rem, 3.4vw, 2rem);
+    font-style: normal;
+    line-height: 1;
+}
+
+.invitation-date {
+    font-family: Georgia, serif;
+    font-size: clamp(1.05rem, 3.2vw, 1.8rem);
+    letter-spacing: 0.38em;
+    padding-left: 0.38em;
+    line-height: 1.4;
+}
+
+.invitation-date-small-rule {
+    width: 30%;
+    margin: 0.5em auto 0;
+    gap: 0.35em;
+}
+
+.invitation-date-small-rule i {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    font-style: normal;
+    line-height: 1;
+}
+
+.invitation-artwork img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    opacity: 0;
+
+    transform: scale(1.06);
+
+    transition:
+        opacity 1s ease,
+        transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.home-page.is-active .invitation-artwork img {
+
+    opacity: 1;
+
+    transform: scale(1);
+}
+
+
+/* =========================================
+   11. FLOATING LIQUID GLASS MUSIC BUTTON
+========================================= */
+
+.music-control {
+
+    position: fixed;
+
+    right: max(18px, env(safe-area-inset-right));
+
+    bottom: max(18px, env(safe-area-inset-bottom));
+
+    z-index: 1000;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-width: 88px;
+    min-height: 44px;
+
+    padding: 0 15px;
+
+    color: var(--gold-light);
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    letter-spacing: 0.13em;
+
+    background: rgba(30, 13, 10, 0.48);
+
+    border: 1px solid rgba(214, 189, 140, 0.38);
+
+    border-radius: 999px;
+
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.music-control[hidden] {
+    display: none;
+}
+
+
+.music-control:hover {
+
+    background: rgba(50, 25, 18, 0.65);
+
+    border-color: rgba(214, 189, 140, 0.65);
+}
+
+
+.music-control:active {
+
+    transform: scale(0.95);
+}
+
+
+.music-control-icon {
+
+    font-size: 16px;
+
+    line-height: 1;
+}
+
+
+.music-control:focus-visible {
+
+    outline: 2px solid var(--gold-light);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   12. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .landing-page {
+
+        padding-left: 1rem;
+
+        padding-right: 1rem;
+    }
+
+    .landing-ganesha {
+        width: clamp(78px, 22vw, 112px);
+    }
+
+
+    .landing-page h1 {
+
+        font-size: 1.4rem;
+    }
+
+
+    .home-page {
+
+        padding: 0;
+    }
+
+    .next-page {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+    }
+
+    .invitation-copy {
+        width: 83%;
+    }
+
+    .invitation-name {
+        font-size: clamp(3rem, 12vw, 3.8rem);
+    }
+
+    .invitation-with {
+        width: 65%;
+    }
+
+    .invitation-date-rule {
+        width: 78%;
+    }
+
+}
+
+
+/* =========================================
+   13. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+    }
+
+}
+
