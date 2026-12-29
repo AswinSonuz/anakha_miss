@@ -123,7 +123,7 @@ body.invitation-opened .landing-page {
 .next-page::before {
     content: "";
     position: absolute;
-    top: min(145.5vw, 1369px);
+    top: min(150vw, 1411px);
     right: 0;
     bottom: 0;
     left: 0;
@@ -132,7 +132,7 @@ body.invitation-opened .landing-page {
     background-image: url("Assets/BG_02.png");
     background-position: center bottom;
     background-repeat: no-repeat;
-    background-size: 100% 500%;
+    background-size: 100% 650%;
     pointer-events: none;
 }
 
@@ -310,6 +310,12 @@ body.invitation-opened .landing-page {
 .happiness-name {
     margin-top: 0.12rem;
     font-size: 1rem;
+}
+
+.happiness-emojis {
+    display: inline-block;
+    font-size: 0.72em;
+    vertical-align: -0.1em;
 }
 
 .contact-phone {
