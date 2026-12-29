@@ -775,6 +775,21 @@ body.invitation-opened .landing-page {
     text-shadow: 0 2px 8px rgba(55, 16, 3, 0.45);
 }
 
+.invitation-names-art {
+    display: block;
+    width: 70%;
+    max-width: 500px;
+    height: auto;
+    margin: 0 auto 0.35rem;
+}
+
+.full-invitation-names-art {
+    display: block;
+    width: min(70%, 520px);
+    height: auto;
+    margin: 1.1rem auto 0.8rem;
+}
+
 .invitation-name {
     font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
     font-size: clamp(3.1rem, 11.8vw, 7.1rem);
@@ -904,6 +919,15 @@ body.invitation-opened .landing-page {
     opacity: 1;
 
     transform: scale(1);
+}
+
+.invitation-artwork img.invitation-names-art {
+    width: 70%;
+    height: auto;
+    object-fit: contain;
+    opacity: 1;
+    transform: none;
+    transition: none;
 }
 
 
