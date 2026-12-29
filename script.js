@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
        03. OPEN INVITATION
     ========================================= */
 
-    openButton.addEventListener("click", async () => {
+    openButton.addEventListener("click", () => {
 
         if (invitationOpened) return;
 
@@ -84,24 +84,21 @@ document.addEventListener("DOMContentLoaded", () => {
         openButton.disabled = true;
 
 
-        // Start music directly from the user's click.
-
+        // Opening the invitation must not wait on media permissions or network
+        // loading. Some mobile browsers leave play() pending for a long time.
         try {
-
-            await music.play();
-
+            const playRequest = music.play();
+            if (playRequest && typeof playRequest.catch === "function") {
+                playRequest.catch((error) => {
+                    console.warn("Music playback was blocked:", error);
+                    showMusicState();
+                });
+            }
         } catch (error) {
-
-            console.warn(
-                "Music playback was blocked:",
-                error
-            );
-
+            console.warn("Music playback was blocked:", error);
         }
 
-
         showMusicState();
-
         musicControl.hidden = false;
 
 
